@@ -33,6 +33,9 @@ const pageTitles: Record<string, string> = {
   "/website-content/customer-query": "Customer Query",
   "/notifications": "Notifications",
   "/settings": "Settings",
+  "/influencer": "Influencer",
+  "/customer/query": "Customer",
+  "/customer/follow-ups": "Customer",
 };
 
 function getTitleForPath(pathname: string): string {

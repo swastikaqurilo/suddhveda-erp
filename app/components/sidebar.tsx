@@ -22,7 +22,7 @@ import {
   X,
   Loader2,
   UserCheck,
-  Users,
+  Users, CircleUser,
 } from "lucide-react";
 import { API_BASE_URL, clearSession } from "@/lib/auth";
 
@@ -42,31 +42,36 @@ interface NavItem {
 
 const navItems: NavItem[] = [
   { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard, chevron: false, keyword: "dashboard" },
-  {
-    label: "Orders",
-    href: "/order",
-    icon: ShoppingBag,
-    chevron: true,
-    keyword: "order",
-    subItems: [
-      { label: "All Orders", href: "/order" },
-      { label: "Return Orders", href: "/order/returns" },
-    ],
+  { label: "Customers", href: "/customer", icon: CircleUser, chevron: true, keyword: "order", subItems: [
+    {label: "Query", href: "/customer/query"},
+    {label: "Follow-up", href: "/customer/follow-ups"}
+  ]
   },
-  {
-    label: "Products",
-    href: "/product",
-    icon: Package,
-    chevron: true,
-    keyword: "product",
-    subItems: [
-      { label: "Product List", href: "/product" },
-      { label: "Add Product", href: "/product/addproduct" },
-      { label: "Add Category", href: "/product/productcontent" },
-      { label: "Gift Plan", href: "/product/gift-plan" },
-      { label: "Lab Report", href: "/product/lab-report" }
-    ],
-  },
+  // {
+  //   label: "Orders",
+  //   href: "/order",
+  //   icon: ShoppingBag,
+  //   chevron: true,
+  //   keyword: "order",
+  //   subItems: [
+  //     { label: "All Orders", href: "/order" },
+  //     { label: "Return Orders", href: "/order/returns" },
+  //   ],
+  // },
+  // {
+  //   label: "Products",
+  //   href: "/product",
+  //   icon: Package,
+  //   chevron: true,
+  //   keyword: "product",
+  //   subItems: [
+  //     { label: "Product List", href: "/product" },
+  //     { label: "Add Product", href: "/product/addproduct" },
+  //     { label: "Add Category", href: "/product/productcontent" },
+  //     { label: "Gift Plan", href: "/product/gift-plan" },
+  //     { label: "Lab Report", href: "/product/lab-report" }
+  //   ],
+  // },
   { label: "Inventory", href: "/inventory", icon: Archive, chevron: false, keyword: "inventory" },
   // { label: "Custom Gift Orders", href: "/customgift", icon: Gift, chevron: false, keyword: "gift" },
   {
@@ -82,21 +87,25 @@ const navItems: NavItem[] = [
       { label: "User Detail", href: "/subscribe/subscribers/detailed" },
     ],
   },
-  // { label: "Influencer Connects", href: "/influencer-connects", icon: Users, chevron: false, keyword: "influencer" },
-  { label: "Promotions", href: "/promotion", icon: Tag, chevron: false, keyword: "promotion" },
-  {
-    label: "Website Content",
-    href: "/website-content",
-    icon: Monitor,
-    chevron: true,
-    keyword: "content",
-    subItems: [
-      { label: "Coming Product", href: "/website-content/coming-product" },
-      { label: "Health Benefit", href: "/website-content/health-benefit" },
-      { label: "Customer Review", href: "/website-content/customer-review" },
-      { label: "Customer Query", href: "/website-content/customer-query" },
-      { label: "Contactus", href: "/website-content/contactus" },
-    ],
+  // { label: "Promotions", href: "/promotion", icon: Tag, chevron: false, keyword: "promotion" },
+  // {
+  //   label: "Website Content",
+  //   href: "/website-content",
+  //   icon: Monitor,
+  //   chevron: true,
+  //   keyword: "content",
+  //   subItems: [
+  //     { label: "Coming Product", href: "/website-content/coming-product" },
+  //     { label: "Health Benefit", href: "/website-content/health-benefit" },
+  //     { label: "Customer Review", href: "/website-content/customer-review" },
+  //     { label: "Customer Query", href: "/website-content/customer-query" },
+  //     { label: "Contactus", href: "/website-content/contactus" },
+  //   ],
+  // },
+  { label: "Influencer ", href: "/influencer", icon:Users, chevron:true, keyword:"influencer" , subItems: [
+    { label: "Details", href: "/influencer/details" },
+    { label: "Follow up ", href: "/influencer/follow-ups" },
+  ]
   },
   { label: "Notifications", href: "/notifications", icon: Bell, chevron: false, keyword: "notification" },
   { label: "Settings", href: "/settings", icon: Settings, chevron: false, keyword: "setting" },
