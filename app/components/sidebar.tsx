@@ -72,19 +72,21 @@ const navItems: NavItem[] = [
   //     { label: "Lab Report", href: "/product/lab-report" }
   //   ],
   // },
-  { label: "Inventory", href: "/inventory", icon: Archive, chevron: false, keyword: "inventory" },
-  // { label: "Custom Gift Orders", href: "/customgift", icon: Gift, chevron: false, keyword: "gift" },
   {
-    label: "Subscribe",
-    href: "/subscribe",
-    icon: UserCheck,
+    label: "Inventory",
+    href: "/inventory",
+    icon: Archive,
     chevron: true,
-    keyword: "subscribe",
+    keyword: "inventory",
     subItems: [
-      { label: "Subscribe Plan Update", href: "/subscribe" },
-      { label: "Subscribe Plan Order", href: "/subscribe/delivery-order" },
-      { label: "User Email", href: "/subscribe/subscribers/email-only" },
-      { label: "User Detail", href: "/subscribe/subscribers/detailed" },
+      { label: "Overview", href: "/inventory" },
+      { label: "Raw Materials", href: "/inventory/rawmaterials" },
+      { label: "Goods Inward", href: "/inventory/goodinward" },
+      { label: "Production", href: "/inventory/production" },
+      { label: "Warehouse & Rack Stock", href: "/inventory/warehouse" },
+      { label: "Marketplace Dispatch", href: "/inventory/dispatch" },
+      { label: "Marketplace Inventory", href: "/inventory/marketplace-stock" },
+      { label: "Stock Ledger", href: "/inventory/stockledger" },
     ],
   },
   // { label: "Promotions", href: "/promotion", icon: Tag, chevron: false, keyword: "promotion" },
@@ -274,7 +276,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
                 {hasSubItems && (
                   <div
                     className={`overflow-hidden transition-all duration-200 ease-in-out ${isExpanded
-                      ? "max-h-64 opacity-100 mt-1 overflow-y-auto"
+                      ? "max-h-96 opacity-100 mt-1 overflow-y-auto"
                       : "max-h-0 opacity-0"
                       }`}
                   >
